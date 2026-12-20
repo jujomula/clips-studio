@@ -17,7 +17,7 @@ services:
     ports:
       # Host-only. Publishing to 0.0.0.0 would put an unauthenticated API
       # that reads and writes video files onto the local network.
-      - '127.0.0.1:8765:8765'
+      - '192.168.18.76:8765:8765'
     volumes:
       # Source is mounted so edits are live without rebuilding. The image
       # already contains a copy, so it still runs standalone.
@@ -49,7 +49,7 @@ services:
     image: node:20-slim
     working_dir: /app/ui
     ports:
-      - '127.0.0.1:5173:5173'
+      - '192.168.18.76:5173:5173'
     volumes:
       - .:/app
       # Anonymous volume so the container keeps its OWN node_modules. Without
@@ -71,7 +71,7 @@ services:
   ollama:
     image: ollama/ollama:latest
     ports:
-      - '127.0.0.1:11434:11434'
+      - '192.168.18.76:11434:11434'
     volumes:
       # Models are gigabytes. Losing them on a rebuild would be painful.
       - ollama-models:/root/.ollama
